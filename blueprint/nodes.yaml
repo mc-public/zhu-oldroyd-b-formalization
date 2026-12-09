@@ -1,0 +1,10 @@
+nodes:
+  - {id: model, paper: 'Equations (1.1)–(1.4)', status: planned}
+  - {id: projection, paper: 'Section 3.1, whole-space Leray projection', status: planned}
+  - {id: energies, paper: 'Equations (3.1)–(3.2), including interpolation', deps: [model, projection], status: planned}
+  - {id: commutator, paper: 'Proposition 3.1', deps: [projection], status: planned}
+  - {id: basic_bound, paper: 'Lemma 3.2', deps: [energies], status: planned}
+  - {id: weighted_bound, paper: 'Lemma 3.3', deps: [energies, commutator], status: planned}
+  - {id: continuation, paper: 'Section 4, local theory and continuation', deps: [model], status: planned}
+  - {id: global, paper: 'Theorem 1.1', deps: [basic_bound, weighted_bound, continuation], status: planned}
+  - {id: hookean, paper: 'Corollary 2.1', deps: [global], status: planned}

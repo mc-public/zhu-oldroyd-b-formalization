@@ -1,0 +1,11 @@
+source:
+  doi: '10.1016/j.jfa.2017.09.002'
+  edition: 'Journal of Functional Analysis 274 (2018), 2039–2060'
+target: setup-only
+status:
+  stated_results: []
+  proved_results: []
+  sorries: []
+  custom_axioms: []
+  assumptions: []
+  statement_deviations: []

@@ -1,0 +1,9 @@
+/.lake/
+/.venv/
+/__pycache__/
+/.env
+/.env.*
+*.olean
+*.ilean
+*.pdf
+*.png
