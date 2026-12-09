@@ -1,11 +1,41 @@
-source:
-  doi: '10.1016/j.jfa.2017.09.002'
-  edition: 'Journal of Functional Analysis 274 (2018), 2039–2060'
-target: setup-only
-status:
-  stated_results: []
-  proved_results: []
-  sorries: []
-  custom_axioms: []
-  assumptions: []
-  statement_deviations: []
+{
+  "source": {
+    "doi": "10.1016/j.jfa.2017.09.002",
+    "edition": "Journal of Functional Analysis 274 (2018), 2039–2060"
+  },
+  "target": "statement-level",
+  "status": {
+    "proved_results": [],
+    "sorries": [
+      "OldroydB.Draft.projected_div_strain",
+      "OldroydB.Draft.damped_wave_1_5",
+      "OldroydB.Draft.prop_3_1",
+      "OldroydB.Draft.energy_interpolation",
+      "OldroydB.Draft.lemma_3_2",
+      "OldroydB.Draft.lemma_3_3",
+      "OldroydB.Draft.total_energy_4_1",
+      "OldroydB.Draft.bootstrap_4_2",
+      "OldroydB.Draft.hookean_reduction",
+      "OldroydB.Draft.hookean_initial_stress_bound",
+      "OldroydB.Draft.theorem_1_1",
+      "OldroydB.Draft.corollary_2_1",
+      "OldroydB.Draft.Printed.theorem_1_1",
+      "OldroydB.Draft.Printed.corollary_2_1"
+    ],
+    "custom_axioms": [],
+    "assumptions": [],
+    "editorial_only": ["OldroydB.Draft.Printed.theorem_1_1", "OldroydB.Draft.Printed.corollary_2_1"],
+    "statement_deviations": [
+      "The printed pointwise-classical reading for all small energy data is isolated for review. The proposed Global targets give energy-class solutions for all the printed data, with pointwise classical regularity additionally requested when all higher Sobolev norms are finite. Their equivalence is NOT claimed.",
+      "Uniqueness compares physical fields a.e. in space at each nonnegative time in the specified solution class, not arbitrary pressure representatives or extensions to negative time.",
+      "For Proposition 3.1 the domain is the whole-space L2 realization of every required projection; the statement uses a differentiable representative of P div τ. The paper's unrestricted word smooth does not by itself define these operators at infinity.",
+      "The a priori estimates use a finite-energy classical solution on a finite interval with trace continuity and measurable dissipations. Qualitative finiteness is assumed on that interval; the asserted quantitative smallness/uniform constants are not.",
+      "The integer Sobolev norm is the equivalent ordered-derivative Hilbert norm. The Fourier symbol of |D| has the 2π factor matching Mathlib's convention."
+    ]
+  },
+  "pending_dependencies_not_assumed_as_axioms": [
+    "Local well-posedness, uniqueness and continuation in the chosen solution class; precise match to cited literature still to check.",
+    "Stability/approximation to pass from the regular a priori estimates to energy data, and persistence for smoother data.",
+    "Rescaling of the three positive coefficients, and reconstruction/uniqueness for the Hookean transport equation."
+  ]
+}
