@@ -29,7 +29,9 @@ def main():
                          cwd=ROOT, capture_output=True, encoding="utf-8")
     print(run.stdout, end="")
     print(run.stderr, end="", file=sys.stderr)
-    reports = re.findall(r"depends on axioms: \[([^\]]*)\]|does not depend on any axioms", run.stdout)
+    reports = re.findall(
+        r"depends on axioms: \[([^\]]*)\]|does not depend on any axioms", run.stdout
+    )
     if run.returncode or len(reports) != count:
         return "Lean audit failed or did not report all requested results"
     for report in reports:

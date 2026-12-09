@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+if ! git diff --quiet -- script .githooks; then
+    echo 'Stage or restore unstaged changes to the project checker and hooks first.' >&2
+    exit 1
+fi
+if [ -n "$(git ls-files --others --exclude-standard -- script .githooks)" ]; then
+    echo 'Stage the new checker and hook files, or remove them from these directories.' >&2
+    exit 1
+fi
+if command -v python >/dev/null 2>&1; then
+    exec python script/check.py --staged
+fi
+exec python3 script/check.py --staged

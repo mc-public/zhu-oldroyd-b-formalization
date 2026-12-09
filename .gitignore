@@ -1,6 +1,7 @@
 /.lake/
 /.venv/
-/__pycache__/
+__pycache__/
+*.pyc
 /.env
 /.env.*
 *.olean

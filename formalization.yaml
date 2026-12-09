@@ -1,21 +1,25 @@
 {
   "source": {
     "doi": "10.1016/j.jfa.2017.09.002",
-    "edition": "Journal of Functional Analysis 274 (2018), 2039–2060"
+    "edition": "Journal of Functional Analysis 274 (2018), 2039–2060",
+    "proof_source": "arXiv:1708.06172v2"
   },
-  "target": "statement-level",
+  "target": "full",
+  "scope": "working-energy-and-persistence-contract",
+  "proof_plan": "blueprint/zhu-proof-plan.zh.md",
   "status": {
-    "proved_results": [],
+    "proved_results": [
+      "OldroydB.Draft.prop_3_1",
+      "OldroydB.Draft.hookean_reduction",
+      "OldroydB.Draft.energy_interpolation",
+      "OldroydB.Draft.bootstrap_4_2"
+    ],
     "sorries": [
       "OldroydB.Draft.projected_div_strain",
       "OldroydB.Draft.damped_wave_1_5",
-      "OldroydB.Draft.prop_3_1",
-      "OldroydB.Draft.energy_interpolation",
       "OldroydB.Draft.lemma_3_2",
       "OldroydB.Draft.lemma_3_3",
       "OldroydB.Draft.total_energy_4_1",
-      "OldroydB.Draft.bootstrap_4_2",
-      "OldroydB.Draft.hookean_reduction",
       "OldroydB.Draft.hookean_initial_stress_bound",
       "OldroydB.Draft.theorem_1_1",
       "OldroydB.Draft.corollary_2_1",
@@ -36,6 +40,6 @@
   "pending_dependencies_not_assumed_as_axioms": [
     "Local well-posedness, uniqueness and continuation in the chosen solution class; precise match to cited literature still to check.",
     "Stability/approximation to pass from the regular a priori estimates to energy data, and persistence for smoother data.",
-    "Rescaling of the three positive coefficients, and reconstruction/uniqueness for the Hookean transport equation."
+    "Transfer of the solution regularity, data norms and initial traces under the proved rescaling of the pointwise equations; reconstruction and uniqueness for the Hookean transport equation."
   ]
 }

@@ -1,6 +1,7 @@
 module
 
 public import OldroydB.Commutator
+import OldroydB.ProjectedCommutator
 
 /-! # Draft of Zhu (JFA 2018), Proposition 3.1, pp. 2045–2046 -/
 
@@ -18,7 +19,7 @@ theorem prop_3_1 (u : Vector) (τ : Tensor) (w : Vector) (h : CommutatorDomain u
       projectedSpectrum (divTensor (advectTensor u τ)) ξ =
         projectedSpectrum (advectVector u w) ξ +
           projectedSpectrum (gradientStressContraction u τ) ξ -
-          projectedSpectrum (gradientLongitudinalContraction u (divTensor τ - w)) ξ := by
-  sorry
+          projectedSpectrum (gradientLongitudinalContraction u (divTensor τ - w)) ξ :=
+  OldroydB.prop_3_1 u τ w h
 
 end OldroydB.Draft
