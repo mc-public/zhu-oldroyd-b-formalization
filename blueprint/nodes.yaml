@@ -1,10 +1,48 @@
+# Source nodes and logical dependencies (not a claim that the arrows have been proved).
+# `defined` = concrete object; `stated` = type-checked target on the research draft branch.
+# For open and editorial nodes, `module: Draft.*` refers to `draft/zhu-statement-contract`.
 nodes:
-  - {id: model, paper: 'Equations (1.1)–(1.4)', status: planned}
-  - {id: projection, paper: 'Section 3.1, whole-space Leray projection', status: planned}
-  - {id: energies, paper: 'Equations (3.1)–(3.2), including interpolation', deps: [model, projection], status: planned}
-  - {id: commutator, paper: 'Proposition 3.1', deps: [projection], status: planned}
-  - {id: basic_bound, paper: 'Lemma 3.2', deps: [energies], status: planned}
-  - {id: weighted_bound, paper: 'Lemma 3.3', deps: [energies, commutator], status: planned}
-  - {id: continuation, paper: 'Section 4, local theory and continuation', deps: [model], status: planned}
-  - {id: global, paper: 'Theorem 1.1', deps: [basic_bound, weighted_bound, continuation], status: planned}
-  - {id: hookean, paper: 'Corollary 2.1', deps: [global], status: planned}
+  - {id: model, paper: 'Eqs. (1.1)–(1.4), (2.1)', module: OldroydB.Model, status: defined}
+  - {id: energies, paper: 'Eqs. (3.1)–(3.2), Fourier norms and weights', module: OldroydB.Energy, status: defined}
+  - {id: projection, paper: '§3.1, definition of the projection in Fourier variables', module: OldroydB.Commutator, deps: [energies], status: defined}
+  - {id: cauchy, paper: 'Data, traces, Sobolev equations, uniqueness conventions', module: OldroydB.SolutionClass, deps: [model, energies], status: defined}
+  - {id: spectral_l2, paper: '§3.1, Plancherel and a.e. representative identities', module: OldroydB.SpectralSobolev, deps: [energies], status: proved}
+  - {id: leray_symbol, paper: '§3.1, linearity, projection identities and longitudinal complement', module: OldroydB.LeraySymbol, deps: [energies], status: proved}
+  - {id: leray_contraction, paper: '§3, Euclidean pointwise contraction of the symbol', module: OldroydB.LeraySymbol, deps: [leray_symbol], status: proved}
+  - {id: spectral_derivatives, paper: '§3, Fourier characterization of weak partials and classical bridges', module: OldroydB.SpectralDerivative, deps: [spectral_l2], status: proved}
+  - {id: projected_spectrum_l2, paper: '§3.1, projected L² spectra and uniqueness of representatives', module: OldroydB.LerayL2, deps: [projection, leray_contraction, spectral_l2], status: proved}
+  - {id: longitudinal_curl, paper: 'Prop. 3.1, curl-free longitudinal representative', module: OldroydB.LerayL2, deps: [projected_spectrum_l2, spectral_derivatives], status: proved}
+  - {id: gradient_kernel, paper: '§3.1, annihilation of L² gradients without an L² potential', module: OldroydB.LerayGradient, deps: [projected_spectrum_l2, spectral_derivatives], status: proved}
+  - {id: projection_l2, paper: '§3.1, existence of real L² projected representatives', deps: [projected_spectrum_l2], status: planned}
+  - {id: time_weights, paper: 'Uniform integrals of the inverse weights in N₃ and N₄', module: OldroydB.WeightedTime, status: proved}
+  - {id: strain_algebra, paper: '§1, divergence of strain and preservation of incompressibility by the Laplacian', module: OldroydB.StrainIdentities, deps: [model], status: proved}
+  - {id: linear, paper: 'Eq. (1.5), auxiliary linear explanation', module: Draft.Linearized, deps: [model, projection, strain_algebra], status: stated}
+  - {id: transport_longitudinal, paper: 'Prop. 3.1, transport of a curl-free field', module: OldroydB.TransportIdentities, deps: [projection, model], status: proved}
+  - {id: transport_divergence, paper: 'Eq. (3.3), product rule for divergence of transport', module: OldroydB.TransportIdentities, deps: [projection, model], status: proved}
+  - {id: commutator, paper: 'Proposition 3.1', module: OldroydB.ProjectedCommutator, deps: [longitudinal_curl, gradient_kernel, transport_longitudinal, transport_divergence], status: proved}
+  - {id: spectral_weights, paper: '§3.1, pointwise comparison of interpolation weights', module: OldroydB.EnergyInterpolationWeights, deps: [energies], status: proved}
+  - {id: projected_div_bound, paper: '§3.1, contraction of the projected divergence symbol', module: OldroydB.ProjectedSpectrumBound, deps: [energies, leray_contraction], status: proved}
+  - {id: interpolation_time, paper: '§3.1, geometric interpolation of suprema and time integrals', module: OldroydB.EnergyInterpolationTime, deps: [energies], status: proved}
+  - {id: interpolation_spectral, paper: '§3.1, geometric interpolation of the two velocity terms and stress dissipation', module: OldroydB.EnergyInterpolationSpatial, deps: [spectral_weights], status: proved}
+  - {id: interpolation_stress, paper: '§3.1, geometric interpolation of the stress supremum integrand', module: OldroydB.EnergyInterpolationStress, deps: [interpolation_spectral, projected_div_bound], status: proved}
+  - {id: spectral_measurable, paper: '§3.1, measurability of the Fourier component densities', module: OldroydB.SpectralMeasurable, deps: [spectral_l2], status: proved}
+  - {id: interpolation, paper: 'Immediately after (3.2)', module: OldroydB.EnergyInterpolation, deps: [interpolation_time, interpolation_spectral, interpolation_stress, spectral_measurable], status: proved}
+  - {id: sobolev_l6_seed, paper: '§3, three-dimensional Sobolev inequality on compactly supported C¹ fields', module: OldroydB.SobolevL6, status: proved}
+  - {id: sobolev_l6_schwartz, paper: '§3, the same L⁶ inequality for Schwartz functions', module: OldroydB.SobolevSchwartzL6, deps: [sobolev_l6_seed], status: proved}
+  - {id: sobolev_h2_linf, paper: '§3, uniform L∞ bound from the H² frequency norm on L² fields', module: OldroydB.FourierSobolevEmbedding, deps: [spectral_l2], status: proved}
+  - {id: basic_bound, paper: 'Lemma 3.2', module: Draft.Estimates, deps: [model, energies, time_weights, interpolation, sobolev_l6_seed], status: stated}
+  - {id: weighted_bound, paper: 'Lemma 3.3', module: Draft.Estimates, deps: [model, energies, time_weights, commutator, interpolation], status: stated}
+  - {id: total_bound, paper: 'Eq. (4.1), on the existing lifespan', module: Draft.Estimates, deps: [basic_bound, weighted_bound], status: stated}
+  - {id: scalar_bootstrap, paper: 'Real-variable part of Eq. (4.2)', module: OldroydB.ScalarBootstrap, status: proved}
+  - {id: bootstrap, paper: 'Application of (4.2) to the PDE energy', deps: [total_bound, scalar_bootstrap], status: planned}
+  - {id: continuation, paper: '§4 local theory, uniqueness and extension', deps: [cauchy], status: planned}
+  - {id: fourier_truncation, paper: '§4 approximation infrastructure: L² spectral cutoffs', module: OldroydB.FourierTruncation, deps: [spectral_l2], status: proved}
+  - {id: stability, paper: 'Approximation, normalization of coefficients and persistence', deps: [cauchy, fourier_truncation], status: planned}
+  - {id: global, paper: 'Theorem 1.1, proposed energy+persistence contract', module: Draft.Global, deps: [bootstrap, continuation, stability], status: stated}
+  - {id: hookean_gram, paper: 'Eq. (2.2), Gram product rules and the b = -1 matrix identity', module: OldroydB.HookeanReduction, deps: [model], status: proved}
+  - {id: reduce, paper: 'Eq. (2.1) → (2.2), forward classical transformation only', module: OldroydB.HookeanClassical, deps: [hookean_gram], status: proved}
+  - {id: hookean_initial_algebra, paper: 'Remark 2.2, perturbation expansion and invariance under transpose', module: OldroydB.HookeanInitial, deps: [energies, model], status: proved}
+  - {id: hookean_data, paper: 'Remark 2.2, smallness of the initial transformed stress', module: Draft.Estimates, deps: [hookean_initial_algebra], status: stated}
+  - {id: transport, paper: 'Reconstruction of F from the velocity and F₀', deps: [model], status: planned}
+  - {id: hookean, paper: 'Corollary 2.1, proposed energy+persistence contract', module: Draft.Global, deps: [global, reduce, hookean_data, transport], status: stated}
+  - {id: printed, paper: 'Theorem 1.1 and Corollary 2.1, literal pointwise reading', module: Draft.Printed, deps: [cauchy], status: editorial-review-only}
